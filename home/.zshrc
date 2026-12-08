@@ -35,6 +35,8 @@ eval "$(rbenv init -)"
 alias ctree='tree -I "\.DS_Store|\.git|node_modules"'
 alias tac='tail -r'
 alias distinct='awk '\''!a[$0]++'\'
+# ESP-IDF を有効にする。python3 の版が上がっても、インストール時の Python 環境を使わせる
+alias get_idf='export IDF_PYTHON_ENV_PATH=$HOME/.espressif/python_env/idf6.0_py3.12_env; . $HOME/esp/esp-idf/export.sh'
 
 # cdr, add-zsh-hook を有効にする
 autoload -Uz chpwd_recent_dirs cdr add-zsh-hook
