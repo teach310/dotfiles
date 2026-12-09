@@ -9,9 +9,11 @@ fi
 type brew > /dev/null 2>&1 && BREW_PREFIX=$(brew --prefix)
 
 # show git branch
-# brewのgitに同梱されているgit-prompt.shを使う
+# gitに同梱されているgit-prompt.shを使う(Mac: brewのgit, Linux: aptのgit)
 if [ -n "$BREW_PREFIX" ] && [ -f "$BREW_PREFIX/etc/bash_completion.d/git-prompt.sh" ]; then
   source "$BREW_PREFIX/etc/bash_completion.d/git-prompt.sh"
+elif [ -f /usr/lib/git-core/git-sh-prompt ]; then
+  source /usr/lib/git-core/git-sh-prompt
 else
   # 見つからない場合もプロンプトがエラーにならないようにする
   function __git_ps1() { }
@@ -29,11 +31,12 @@ PROMPT='%F{yellow}%c%f%F{green}$(__git_ps1 "(%s)")%f$ '
 
 # Path
 export PATH=~/google-cloud-sdk/bin:$PATH
-eval "$(rbenv init -)"
+type rbenv > /dev/null 2>&1 && eval "$(rbenv init -)"
 
 # alias
 alias ctree='tree -I "\.DS_Store|\.git|node_modules"'
-alias tac='tail -r'
+# Linuxにはtacがあり、tail -rは使えない
+[[ "$OSTYPE" == darwin* ]] && alias tac='tail -r'
 alias distinct='awk '\''!a[$0]++'\'
 # ESP-IDF を有効にする。python3 の版が上がっても、インストール時の Python 環境を使わせる
 alias get_idf='export IDF_PYTHON_ENV_PATH=$HOME/.espressif/python_env/idf6.0_py3.12_env; . $HOME/esp/esp-idf/export.sh'
@@ -107,7 +110,9 @@ alias m=makefile-select-and-run
 if type gh > /dev/null 2>&1; then
   function gh-pr-list-peco() {
     PR_URL=$(gh pr list --json number,title,url | jq -r '.[] | [.number, .title, .url] | @tsv' | peco | awk -F'\t' '{print $3}')
-    [ -n "$PR_URL" ] && open "$PR_URL"
+    if [ -n "$PR_URL" ]; then
+      [[ "$OSTYPE" == darwin* ]] && open "$PR_URL" || xdg-open "$PR_URL"
+    fi
   }
   alias prlw=gh-pr-list-peco
 fi
@@ -117,8 +122,10 @@ fi
 autoload -Uz compinit
 compinit
 
-# zsh-autosuggestions
-[ -n "$BREW_PREFIX" ] && source $BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# zsh-autosuggestions (Mac: brew, Linux: apt)
+for f in $BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh; do
+  [ -f "$f" ] && source "$f" && break
+done
 
 # 補完候補一覧をカラー表示 '=対象=色' 35はPink
 zstyle ':completion:*'  list-colors '=*=35'
@@ -127,8 +134,11 @@ zstyle ':completion:*:default' menu select=2
 
 # direnv用の設定
 export EDITOR=code
-eval "$(direnv hook zsh)"
+type direnv > /dev/null 2>&1 && eval "$(direnv hook zsh)"
 
 # zsh-syntax-highlighting
 # 他のウィジェット定義より後に読み込む必要があるため最後に置く
-[ -n "$BREW_PREFIX" ] && source $BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+for f in $BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+  [ -f "$f" ] && source "$f" && break
+done
+unset f

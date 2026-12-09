@@ -1,6 +1,7 @@
 require 'optparse'
 require 'csv'
 require 'fileutils'
+require 'rbconfig'
 
 def run
   options = ARGV.getopts('', 'dry-run')
@@ -14,8 +15,17 @@ def run
   puts 'complete!'
 end
 
+# 3列目にOS(mac/linux)があれば、そのOSのときだけ使う。空なら全OS共通
 def read_locations(path)
-  CSV.read(path, col_sep: "\t", headers: false)
+  CSV.read(path, col_sep: "\t", headers: false).select { |row| row[2].nil? || row[2] == current_os }
+end
+
+def current_os
+  case RbConfig::CONFIG['host_os']
+  when /darwin/ then 'mac'
+  when /linux/ then 'linux'
+  else abort "未対応のOS: #{RbConfig::CONFIG['host_os']}"
+  end
 end
 
 # @return [Array[Hash]]
