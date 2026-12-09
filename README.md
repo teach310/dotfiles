@@ -22,7 +22,6 @@ ruby scripts/install.rb --dry-run
 ## Contents
 
 - zsh
-- claude (グローバルの CLAUDE.md)
 - vscode
  - settings
  - extensions (home/Brewfile で管理)
