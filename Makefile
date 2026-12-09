@@ -10,12 +10,12 @@ help:
 .PHONY: install
 #: シンボリックリンク作る
 install:
-	ruby scripts/install.rb
+	sh scripts/install.sh
 
 .PHONY: dry-install
 #: シンボリックリンク作る(dry-run)
 dry-install:
-	ruby scripts/install.rb --dry-run
+	sh scripts/install.sh --dry-run
 
 .PHONY: install-oneshot
 #: ghのaliasをインストール

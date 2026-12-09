@@ -5,27 +5,26 @@ Mac と Linux（Xubuntu）の設定ファイル、ツール群
 ## Reqiremnt
 
 - peco
-- Ruby (3.1.1で確認)
 
 ### Linux (Xubuntu)
 
 zsh と、Mac では brew で入れているものを apt で入れる。
 
 ```
-sudo apt install zsh git ruby peco jq zsh-autosuggestions zsh-syntax-highlighting
+sudo apt install zsh git peco jq zsh-autosuggestions zsh-syntax-highlighting
 chsh -s $(which zsh)
 ```
 
 ## Install
 
 ```
-ruby scripts/install.rb
+sh scripts/install.sh
 ```
 
 You can confirm what files will link by
 
 ```
-ruby scripts/install.rb --dry-run
+sh scripts/install.sh --dry-run
 ```
 
 ## Contents
