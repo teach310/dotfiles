@@ -1,22 +1,30 @@
 # teach's dotfiles
-Mac用設定ファイル、ツール群  
+Mac と Linux（Xubuntu）の設定ファイル、ツール群  
 リポジトリ名はdotfilesだがdotfileじゃないものも入る。
 
 ## Reqiremnt
 
 - peco
-- Ruby (3.1.1で確認)
+
+### Linux (Xubuntu)
+
+zsh と、Mac では brew で入れているものを apt で入れる。
+
+```
+sudo apt install zsh git peco jq zsh-autosuggestions zsh-syntax-highlighting
+chsh -s $(which zsh)
+```
 
 ## Install
 
 ```
-ruby scripts/install.rb
+sh scripts/install.sh
 ```
 
 You can confirm what files will link by
 
 ```
-ruby scripts/install.rb --dry-run
+sh scripts/install.sh --dry-run
 ```
 
 ## Contents
@@ -27,8 +35,11 @@ ruby scripts/install.rb --dry-run
  - extensions (home/Brewfile で管理)
 
 ## Directory
-- home -> $HOME
-- other -> locations.tsv
+- home -> $HOME（全OS共通）
+- other -> locations.tsv（3列目に mac / linux を書くと、そのOSのときだけリンクする。空なら全OS共通）
+
+home/Brewfile は Mac 専用だが、Linux でもリンクはされる（使わないだけで害はない）。
+.zshrc の中の OS ごとの違いは `$OSTYPE` で分けている。
 
 ## Unlink
 
