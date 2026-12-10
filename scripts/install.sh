@@ -79,6 +79,30 @@ while IFS="$tab" read -r src_dir dest_dir only_os || [ -n "$src_dir" ]; do
   done
 done < locations.tsv
 
+# git の名前とメール。マシンによって変えたいことがあるので、まだ入っていないときだけ入れる
+set_git() {
+  if git config --global "$1" > /dev/null; then
+    echo "Using git $1"
+  elif $dry_run; then
+    echo "(dry-run) git config --global $1 $2"
+  else
+    git config --global "$1" "$2" && echo "Set git $1"
+  fi
+}
+set_git user.name teach310
+set_git user.email 16421323+teach310@users.noreply.github.com
+
+# git が GitHub に https でつなぐとき、gh のログインを使う（何度実行しても同じ結果になる）
+if ! command -v gh > /dev/null; then
+  echo "Skip gh auth setup-git (gh が入っていない)"
+elif ! gh auth status > /dev/null 2>&1; then
+  echo "Skip gh auth setup-git (gh にログインしていない: gh auth login のあとで make install し直す)"
+elif $dry_run; then
+  echo "(dry-run) gh auth setup-git"
+else
+  gh auth setup-git && echo "Set gh auth setup-git"
+fi
+
 # cdrコマンドの履歴保存先
 $dry_run || mkdir -p "$HOME/.cache/shell"
 echo 'complete!'
