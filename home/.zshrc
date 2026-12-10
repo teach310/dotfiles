@@ -9,6 +9,9 @@ setopt hist_reduce_blanks # 余分な空白を詰めて記録する
 # .envrc があるフォルダに入ったら、その環境変数を読み込む
 command -v direnv > /dev/null && eval "$(direnv hook zsh)"
 
+# .ruby-version などを見て、言語のバージョンを切り替える
+command -v mise > /dev/null && eval "$(mise activate zsh)"
+
 # プロンプト
 command -v starship > /dev/null && eval "$(starship init zsh)"
 
