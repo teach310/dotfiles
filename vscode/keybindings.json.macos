@@ -71,14 +71,6 @@
         "when": "editorFocus"
     },
     {
-        "key": "cmd+2",
-        "command": "-workbench.action.focusSecondEditorGroup"
-    },
-    {
-        "key": "cmd+3",
-        "command": "-workbench.action.focusThirdEditorGroup"
-    },
-    {
         "key": "shift+cmd+r",
         "command": "references-view.find",
         "when": "editorHasReferenceProvider"
