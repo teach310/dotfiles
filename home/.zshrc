@@ -28,6 +28,22 @@ empty_enter() {
 zle -N empty_enter
 bindkey '^M' empty_enter
 
+# 一覧から絞り込んで選ぶ（ctrl+R で履歴、ctrl+T でファイル）
+command -v fzf > /dev/null && source <(fzf --zsh)
+
+# 行ったフォルダを覚えておき、ctrl+U でよく行く順の一覧から選んで移動する
+if command -v zoxide > /dev/null; then
+  eval "$(zoxide init zsh)"
+  zoxide_cd() {
+    local dir
+    dir=$(zoxide query --interactive) || { zle reset-prompt; return }
+    BUFFER="cd ${(q)dir}"
+    zle empty_enter # 普通の Enter と同じく、次のプロンプトを starship に戻して実行する
+  }
+  zle -N zoxide_cd
+  bindkey '^u' zoxide_cd
+fi
+
 # 入力中に、履歴から続きを薄く出す（→ キーで確定）
 # Mac は brew、Linux は apt で入れたものを読む
 for f in $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
