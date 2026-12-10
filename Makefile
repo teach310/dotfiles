@@ -17,6 +17,11 @@ install:
 dry-install:
 	sh scripts/install.sh --dry-run
 
+.PHONY: linux-install
+#: Linux のツールを入れて、ログインシェルを zsh にする
+linux-install:
+	sh scripts/linux-install.sh
+
 .PHONY: install-oneshot
 #: ghのaliasをインストール
 install-oneshot:

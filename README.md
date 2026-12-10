@@ -4,15 +4,12 @@ Mac と Linux（Xubuntu）の設定ファイル、ツール群
 
 ## Reqiremnt
 
-- peco
-
 ### Linux (Xubuntu)
 
-zsh と、Mac では brew で入れているものを apt で入れる。
+Mac では brew で入れているものを apt で入れ、ログインシェルを zsh にする（Ubuntu 26.04 で確認）。入れるものの一覧は `scripts/linux-install.sh` の中に書く。
 
 ```
-sudo apt install zsh git peco jq zsh-autosuggestions zsh-syntax-highlighting
-chsh -s $(which zsh)
+make linux-install
 ```
 
 ## Install
