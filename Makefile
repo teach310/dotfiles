@@ -21,8 +21,3 @@ dry-install:
 #: Linux のツールを入れて、ログインシェルを zsh にする
 linux-install:
 	sh scripts/linux-install.sh
-
-.PHONY: install-oneshot
-#: ghのaliasをインストール
-install-oneshot:
-	gh alias set prc "pr create -w"
