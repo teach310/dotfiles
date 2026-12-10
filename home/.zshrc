@@ -44,6 +44,37 @@ if command -v zoxide > /dev/null; then
   bindkey '^u' zoxide_cd
 fi
 
+# フォルダの中身を木の形で出す（.git などは除く）
+alias ctree='tree -I "\.DS_Store|\.git|node_modules"'
+
+# m: Makefile のタスクを一覧から選んで実行する
+m() {
+  [ ! -e Makefile ] && echo "NotFound Makefile" && return
+  local task
+  task=$(make help | fzf | awk '{print $1}')
+  [ -n "$task" ] && make $task
+}
+
+# pk: プロセスを一覧から選んで止める（tab で複数選べる）
+pk() {
+  local pid
+  for pid in $(ps aux | fzf --multi --header-lines=1 | awk '{print $2}'); do
+    kill $pid && echo "Killed $pid"
+  done
+}
+
+# ESP-IDF（入れてあるマシンだけ）
+if [ -d ~/esp/esp-idf ]; then
+  # python3 の版が上がっても、インストール時の Python 環境を使わせる
+  alias get_idf='export IDF_PYTHON_ENV_PATH=$HOME/.espressif/python_env/idf6.0_py3.12_env; . $HOME/esp/esp-idf/export.sh'
+  # シェル起動を遅くしないよう、最初に idf.py を打ったときに get_idf する
+  idf.py() {
+    unfunction idf.py
+    get_idf > /dev/null || return
+    idf.py "$@"
+  }
+fi
+
 # 入力中に、履歴から続きを薄く出す（→ キーで確定）
 # Mac は brew、Linux は apt で入れたものを読む
 for f in $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
