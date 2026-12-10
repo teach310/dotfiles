@@ -74,7 +74,8 @@ while IFS="$tab" read -r src_dir dest_dir only_os || [ -n "$src_dir" ]; do
   [ -z "$src_dir" ] && continue
   [ -n "$only_os" ] && [ "$only_os" != "$os" ] && continue
   find "$src_dir" -type f | LC_ALL=C sort | while IFS= read -r path; do
-    link "$repo/$path" "$HOME/$dest_dir${path#"$src_dir"}"
+    name=$(dest_name "${path#"$src_dir"}") || continue
+    link "$repo/$path" "$HOME/$dest_dir$name"
   done
 done < locations.tsv
 

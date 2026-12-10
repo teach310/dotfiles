@@ -40,7 +40,7 @@ sh scripts/install.sh --dry-run
 
 ### OS ごとのファイル
 
-- ファイルまるごと片方の OS 用なら、ファイル名の末尾に `.macos` か `.linux` を付ける。そのOSのときだけ、末尾を外した名前でリンクする（例: `home/.zprofile.macos` -> `~/.zprofile`）
+- ファイルまるごと片方の OS 用なら、ファイル名の末尾に `.macos` か `.linux` を付ける。そのOSのときだけ、末尾を外した名前でリンクする（例: `home/.zprofile.macos` -> `~/.zprofile`）。locations.tsv のディレクトリの中のファイルも同じ
 - 大部分が共通で違いが数行なら、ファイルは 1 つにしてファイルの中で `$OSTYPE` で分ける
 .zshrc の中の OS ごとの違いは `$OSTYPE` で分けている。
 
