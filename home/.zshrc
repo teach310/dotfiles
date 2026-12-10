@@ -21,3 +21,20 @@ empty_enter() {
 }
 zle -N empty_enter
 bindkey '^M' empty_enter
+
+# 入力中に、履歴から続きを薄く出す（→ キーで確定）
+# Mac は brew、Linux は apt で入れたものを読む
+for f in $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+         /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh; do
+  [ -f "$f" ] && source "$f" && break
+done
+# Enter キーは上の empty_enter に置き換えているので、
+# 押したときに薄い候補を消すよう教えておく（そうしないと実行した行に候補が残る）
+ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(empty_enter)
+
+# 入力中のコマンドに色を付ける
+# ほかの設定より後に読む必要があるので、.zshrc の最後に置く
+for f in $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+         /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+  [ -f "$f" ] && source "$f" && break
+done
