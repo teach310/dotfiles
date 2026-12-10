@@ -9,14 +9,15 @@ brew "gh"
 brew "git"
 brew "jq"
 brew "libfido2"
+brew "libyaml" # mise でビルドした Ruby が使う
 brew "mas"
 brew "mise"
 brew "ninja"
 brew "node"
+brew "openssl@3" # mise でビルドした Ruby が使う
 brew "peco"
 brew "platformio"
-brew "ruby-build"
-brew "rbenv"
+brew "readline" # mise でビルドした Ruby が使う
 brew "starship"
 brew "tree"
 brew "zsh-autosuggestions"
