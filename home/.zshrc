@@ -6,6 +6,9 @@ setopt share_history      # 開いているターミナル同士で履歴を共�
 setopt hist_ignore_dups   # 直前と同じコマンドは記録しない
 setopt hist_reduce_blanks # 余分な空白を詰めて記録する
 
+# .envrc があるフォルダに入ったら、その環境変数を読み込む
+command -v direnv > /dev/null && eval "$(direnv hook zsh)"
+
 # プロンプト
 command -v starship > /dev/null && eval "$(starship init zsh)"
 
