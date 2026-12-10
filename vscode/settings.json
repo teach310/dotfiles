@@ -1,97 +1,33 @@
-// Place your settings in this file to overwrite the default settings
 {
+  // 見た目
   "workbench.editor.wrapTabs": true,
+  "workbench.sideBar.location": "right",
   "editor.minimap.enabled": false,
   "editor.codeLens": false,
+  "diffEditor.renderSideBySide": false,
+
+  // 編集
   "editor.autoClosingBrackets": "never",
-  "editor.copyWithSyntaxHighlighting": false,
   "editor.suggest.insertMode": "replace",
-  "javascript.updateImportsOnFileMove.enabled": "always",
+  "editor.copyWithSyntaxHighlighting": false,
+  "[javascript]": { "editor.tabSize": 2 },
+  "[typescript]": { "editor.tabSize": 2 },
+  "[json]": { "editor.tabSize": 2 },
+  "[ruby]": { "editor.tabSize": 2 },
+
+  // 確認を出さない
   "explorer.confirmDragAndDrop": false,
-  "go.testFlags": [
-    "-v"
-  ],
-  "emmet.includeLanguages": {
-    "javascript": "javascriptreact",
-    "vue-html": "html"
-  },
-  "emmet.syntaxProfiles": {
-    "html": {
-      "attr_quotes": "single"
-    },
-    "jsx": {
-      "self_closing_tag": true
-    }
-  },
-  "emmet.triggerExpansionOnTab": true,
-  "[ruby]": {
-    "editor.tabSize": 2,
-  },
-  "[yaml]": {
-    "editor.tabSize": 2
-  },
-  "[haml]": {
-    "editor.tabSize": 2
-  },
-  "[slim]": {
-    "editor.tabSize": 2
-  },
-  "[javascript]": {
-    "editor.tabSize": 2,
-    "editor.insertSpaces": true
-  },
-  "[typescript]": {
-    "editor.tabSize": 2
-  },
-  "docker.containers.label": "ContainerName",
-  "docker.containers.description": [
-    "Status"
-  ],
   "git.confirmSync": false,
   "git.autofetch": true,
-  "gitlens.hovers.currentLine.over": "line",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+
+  // ターミナル
   "terminal.integrated.scrollback": 20000,
-  "[json]": {
-    "editor.tabSize": 2
-  },
-  "diffEditor.renderSideBySide": false,
-  "editor.inlineSuggest.enabled": true,
-  "redhat.telemetry.enabled": false,
-  "github.copilot.enable": {
-    "*": true,
-    "plaintext": true,
-    "markdown": true,
-    "scminput": false,
-    "yaml": true
-  },
-  "[css]": {
-    "editor.defaultFormatter": "vscode.css-language-features"
-  },
-  "workbench.sideBar.location": "right",
-  "dev.containers.defaultExtensions": [
-    "eamodio.gitlens"
-  ],
+
+  // 拡張機能
+  "gitlens.hovers.currentLine.over": "line",
   "githubPullRequests.pullBranch": "never",
-  "tabnine.experimentalAutoImports": true,
-  "containers.containers.description": [
-    "Status"
-  ],
   "containers.containers.label": "ContainerName",
-  "yaml.disableSchemaDetection": [
-    "**/docker-compose.yml",
-    "**/docker-compose.yaml",
-    "**/docker-compose.*.yml",
-    "**/docker-compose.*.yaml",
-    "**/compose.yml",
-    "**/compose.yaml",
-    "**/compose.*.yml",
-    "**/compose.*.yaml",
-    "**/.github/workflows/*.yml",
-    "**/.github/workflows/*.yaml",
-    "**/.gitea/workflows/*.yml",
-    "**/.gitea/workflows/*.yaml",
-    "**/.forgejo/workflows/*.yml",
-    "**/.forgejo/workflows/*.yaml"
-  ],
+  "containers.containers.description": ["Status"],
   "claudeCode.preferredLocation": "panel"
 }
