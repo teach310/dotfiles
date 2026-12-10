@@ -15,7 +15,7 @@ cd "$(dirname "$0")/.."
 repo=$(pwd -P)
 
 case "$(uname -s)" in
-  Darwin) os=mac ;;
+  Darwin) os=macos ;;
   Linux) os=linux ;;
   *) echo "未対応のOS: $(uname -s)" >&2; exit 1 ;;
 esac
@@ -49,13 +49,26 @@ link() {
   fi
 }
 
+# 末尾が .macos / .linux のファイルは、そのOSのときだけ末尾を外した名前でリンクする
+# 例: home/.zprofile.macos -> ~/.zprofile (Macのときだけ)
+dest_name() {
+  case "$1" in
+    *.macos | *.linux)
+      [ "${1##*.}" = "$os" ] || return 1
+      echo "${1%.*}"
+      ;;
+    *) echo "$1" ;;
+  esac
+}
+
 # home以下の場合にはそのままhome以下に移動
 find home -type f | LC_ALL=C sort | while IFS= read -r path; do
-  link "$repo/$path" "$HOME/${path#home/}"
+  name=$(dest_name "${path#home/}") || continue
+  link "$repo/$path" "$HOME/$name"
 done
 
 # locationsに記載されている場合にはhome以下の指定したパスに移動
-# 3列目にOS(mac/linux)があれば、そのOSのときだけ使う。空なら全OS共通
+# 3列目にOS(macos/linux)があれば、そのOSのときだけ使う。空なら全OS共通
 tab=$(printf '\t')
 while IFS="$tab" read -r src_dir dest_dir only_os || [ -n "$src_dir" ]; do
   [ -z "$src_dir" ] && continue

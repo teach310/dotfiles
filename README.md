@@ -32,13 +32,16 @@ sh scripts/install.sh --dry-run
 - zsh
 - vscode
  - settings
- - extensions (home/Brewfile で管理)
+ - extensions (home/Brewfile.macos で管理)
 
 ## Directory
 - home -> $HOME（全OS共通）
-- other -> locations.tsv（3列目に mac / linux を書くと、そのOSのときだけリンクする。空なら全OS共通）
+- other -> locations.tsv（3列目に macos / linux を書くと、そのOSのときだけリンクする。空なら全OS共通）
 
-home/Brewfile は Mac 専用だが、Linux でもリンクはされる（使わないだけで害はない）。
+### OS ごとのファイル
+
+- ファイルまるごと片方の OS 用なら、ファイル名の末尾に `.macos` か `.linux` を付ける。そのOSのときだけ、末尾を外した名前でリンクする（例: `home/.zprofile.macos` -> `~/.zprofile`）
+- 大部分が共通で違いが数行なら、ファイルは 1 つにしてファイルの中で `$OSTYPE` で分ける
 .zshrc の中の OS ごとの違いは `$OSTYPE` で分けている。
 
 ## Unlink
