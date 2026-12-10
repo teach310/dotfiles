@@ -1,12 +1,9 @@
 {
-  // 見た目
   "workbench.editor.wrapTabs": true,
   "workbench.sideBar.location": "right",
   "editor.minimap.enabled": false,
   "editor.codeLens": false,
   "diffEditor.renderSideBySide": false,
-
-  // 編集
   "editor.autoClosingBrackets": "never",
   "editor.suggest.insertMode": "replace",
   "editor.copyWithSyntaxHighlighting": false,
@@ -14,17 +11,11 @@
   "[typescript]": { "editor.tabSize": 2 },
   "[json]": { "editor.tabSize": 2 },
   "[ruby]": { "editor.tabSize": 2 },
-
-  // 確認を出さない
   "explorer.confirmDragAndDrop": false,
   "git.confirmSync": false,
   "git.autofetch": true,
   "javascript.updateImportsOnFileMove.enabled": "always",
-
-  // ターミナル
   "terminal.integrated.scrollback": 20000,
-
-  // 拡張機能
   "gitlens.hovers.currentLine.over": "line",
   "githubPullRequests.pullBranch": "never",
   "containers.containers.label": "ContainerName",
