@@ -16,11 +16,27 @@ zsh-autosuggestions
 zsh-syntax-highlighting
 jq
 tree
+code
 "
 
 if [ "$(uname -s)" != Linux ]; then
   echo "Linux 用のスクリプト: Mac では brew bundle を使う" >&2
   exit 1
+fi
+
+# VS Code は Ubuntu の apt に無いので、Microsoft の apt リポジトリを足す
+# （snap 版は日本語入力がうまく動かないことがあるので使わない）
+if [ ! -f /etc/apt/sources.list.d/vscode.sources ]; then
+  curl -fsSL https://packages.microsoft.com/keys/microsoft.asc \
+    | gpg --dearmor | sudo tee /usr/share/keyrings/microsoft.gpg > /dev/null
+  printf '%s\n' \
+    'Types: deb' \
+    'URIs: https://packages.microsoft.com/repos/code' \
+    'Suites: stable' \
+    'Components: main' \
+    'Architectures: amd64' \
+    'Signed-By: /usr/share/keyrings/microsoft.gpg' \
+    | sudo tee /etc/apt/sources.list.d/vscode.sources > /dev/null
 fi
 
 sudo apt update
