@@ -7,6 +7,8 @@ set -eu
 packages="
 zsh
 git
+gh
+curl
 ghostty
 starship
 fzf
@@ -27,6 +29,8 @@ fi
 # VS Code は Ubuntu の apt に無いので、Microsoft の apt リポジトリを足す
 # （snap 版は日本語入力がうまく動かないことがあるので使わない）
 if [ ! -f /etc/apt/sources.list.d/vscode.sources ]; then
+  # 鍵を取るのに curl を使うので、入っていなければ先に入れる
+  command -v curl > /dev/null || sudo apt install -y curl
   curl -fsSL https://packages.microsoft.com/keys/microsoft.asc \
     | gpg --dearmor | sudo tee /usr/share/keyrings/microsoft.gpg > /dev/null
   printf '%s\n' \
