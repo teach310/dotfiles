@@ -1,0 +1,2 @@
+# zsh はログイン時に ~/.profile を読まないので、bash と同じ PATH（~/.local/bin など）になるよう読ませる
+emulate sh -c '. ~/.profile'
