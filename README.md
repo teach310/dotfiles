@@ -6,22 +6,22 @@ Mac と Linux（Xubuntu）の設定ファイル、ツール群
 
 ### Linux (Xubuntu)
 
-Mac では brew で入れているものを apt で入れ、ログインシェルを zsh にする（Ubuntu 26.04 で確認）。入れるものの一覧は `scripts/linux-install.sh` の中に書く。
-
-```
-make linux-install
-```
+Mac では brew で入れているものを apt で入れ、ログインシェルを zsh にする（Ubuntu 26.04 で確認）。入れるものの一覧は `scripts/linux-install.sh` の中に書く。`make setup`（またはツール導入のみの `make install`）から自動で呼ばれる。
 
 ## Install
 
+ツール導入とシンボリックリンク作成をまとめて行う（何度実行しても同じ結果になるため、繰り返し実行してよい）。
+
 ```
-sh scripts/install.sh
+make setup
 ```
+
+ツール導入だけ行う場合は `make install`、シンボリックリンク作成だけ行う場合は `make link` を使う。
 
 You can confirm what files will link by
 
 ```
-sh scripts/install.sh --dry-run
+make dry-link
 ```
 
 ## Contents

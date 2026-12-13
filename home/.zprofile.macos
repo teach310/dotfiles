@@ -1,1 +1,7 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# Claude Code や agy などの公式インストーラが配置する ~/.local/bin に PATH を通す（重複追加しない）
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac

@@ -45,6 +45,7 @@ fi
 
 sudo apt update
 # 一覧を 1 つずつの引数にするため、クォートしない
+# shellcheck disable=SC2086
 sudo apt install -y $packages
 
 zsh_path=$(command -v zsh)
