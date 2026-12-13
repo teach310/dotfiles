@@ -96,7 +96,7 @@ set_git user.email 16421323+teach310@users.noreply.github.com
 if ! command -v gh > /dev/null; then
   echo "Skip gh auth setup-git (gh が入っていない)"
 elif ! gh auth status > /dev/null 2>&1; then
-  echo "Skip gh auth setup-git (gh にログインしていない: gh auth login のあとで make install し直す)"
+  echo "Skip gh auth setup-git (gh にログインしていない: gh auth login のあとで make link し直す)"
 elif $dry_run; then
   echo "(dry-run) gh auth setup-git"
 else

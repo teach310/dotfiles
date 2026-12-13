@@ -29,8 +29,23 @@ install_tool() {
   url=$2
   if [ -x "$HOME/.local/bin/$name" ]; then
     echo "$name はすでに入っている"
-  else
-    curl -fsSL "$url" | bash
+    return
+  fi
+
+  # POSIX sh には pipefail が無いため、一時ファイルに落として curl の失敗を検知する
+  (
+    tmp_script=$(mktemp)
+    trap 'rm -f "$tmp_script"' EXIT
+    if ! curl -fsSL "$url" -o "$tmp_script"; then
+      echo "$name のインストーラ取得に失敗した: $url" >&2
+      exit 1
+    fi
+    bash "$tmp_script"
+  )
+
+  if [ ! -x "$HOME/.local/bin/$name" ]; then
+    echo "$name のインストール後に $HOME/.local/bin/$name が見つからない" >&2
+    exit 1
   fi
 }
 
