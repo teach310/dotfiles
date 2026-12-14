@@ -27,6 +27,7 @@ esac
 install_tool() {
   name=$1
   url=$2
+  shift 2
   if [ -x "$HOME/.local/bin/$name" ]; then
     echo "$name はすでに入っている"
     return
@@ -40,7 +41,7 @@ install_tool() {
       echo "$name のインストーラ取得に失敗した: $url" >&2
       exit 1
     fi
-    bash "$tmp_script"
+    bash "$tmp_script" "$@"
   )
 
   if [ ! -x "$HOME/.local/bin/$name" ]; then
@@ -50,4 +51,5 @@ install_tool() {
 }
 
 install_tool claude https://claude.ai/install.sh
-install_tool agy https://antigravity.google/cli/install.sh
+# agy のインストーラにシェルプロファイルを編集させない（PATH は dotfiles 側で管理する）
+install_tool agy https://antigravity.google/cli/install.sh --skip-path
