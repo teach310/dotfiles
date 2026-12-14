@@ -1,0 +1,103 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Syntax check scripts with sh -n
+        run: |
+          for f in scripts/*.sh; do
+            sh -n "$f"
+          done
+
+      - name: Lint scripts with shellcheck
+        run: |
+          if command -v shellcheck > /dev/null 2>&1; then
+            shellcheck scripts/*.sh
+          else
+            echo "shellcheck not found, skipping"
+          fi
+
+      - name: Check make help
+        run: |
+          output=$(make help)
+          printf '%s\n' "$output"
+          [ -n "$output" ]
+
+      - name: Test make dry-link with temporary HOME
+        run: |
+          tmp_home=$(mktemp -d)
+          trap 'rm -rf "$tmp_home"' EXIT
+          unset GH_TOKEN GITHUB_TOKEN GH_CONFIG_DIR
+          HOME="$tmp_home" XDG_CONFIG_HOME="$tmp_home/.config" make dry-link
+          [ ! -e "$tmp_home/.zshrc" ]
+          [ ! -L "$tmp_home/.zshrc" ]
+
+      - name: Test make link idempotency with temporary HOME
+        run: |
+          tmp_home=$(mktemp -d)
+          trap 'rm -rf "$tmp_home"' EXIT
+          repo=$(pwd -P)
+          unset GH_TOKEN GITHUB_TOKEN GH_CONFIG_DIR
+
+          # 1回目
+          HOME="$tmp_home" XDG_CONFIG_HOME="$tmp_home/.config" make link
+          # 2回目（冪等性の確認）
+          second_output=$(HOME="$tmp_home" XDG_CONFIG_HOME="$tmp_home/.config" make link)
+          printf '%s\n' "$second_output"
+          printf '%s\n' "$second_output" | grep -q "Using $tmp_home/.zshrc"
+          printf '%s\n' "$second_output" | grep -q "Using git user.name"
+
+          # 共通リンクと設定の確認
+          [ "$(readlink "$tmp_home/.zshrc")" = "$repo/home/.zshrc" ]
+          [ "$(readlink "$tmp_home/.config/starship.toml")" = "$repo/home/.config/starship.toml" ]
+          [ "$(readlink "$tmp_home/.config/ghostty/config.ghostty")" = "$repo/home/.config/ghostty/config.ghostty" ]
+          [ "$(readlink "$tmp_home/Makefile")" = "$repo/home/Makefile" ]
+          [ -d "$tmp_home/.cache/shell" ]
+          [ "$(HOME="$tmp_home" git config --global user.name)" = "teach310" ]
+          [ "$(HOME="$tmp_home" git config --global user.email)" = "16421323+teach310@users.noreply.github.com" ]
+
+          # OS ごとのリンク確認
+          case "$(uname -s)" in
+            Darwin)
+              [ "$(readlink "$tmp_home/.zprofile")" = "$repo/home/.zprofile.macos" ]
+              [ "$(readlink "$tmp_home/.ssh/config")" = "$repo/home/.ssh/config.macos" ]
+              [ "$(readlink "$tmp_home/.config/mise/config.toml")" = "$repo/home/.config/mise/config.toml.macos" ]
+              [ "$(readlink "$tmp_home/Brewfile")" = "$repo/home/Brewfile.macos" ]
+              [ "$(readlink "$tmp_home/Library/Application Support/Code/User/settings.json")" = "$repo/vscode/settings.json" ]
+              [ "$(readlink "$tmp_home/Library/Application Support/Code/User/keybindings.json")" = "$repo/vscode/keybindings.json.macos" ]
+              ;;
+            Linux)
+              [ "$(readlink "$tmp_home/.zprofile")" = "$repo/home/.zprofile.linux" ]
+              [ ! -e "$tmp_home/.ssh/config" ]
+              [ ! -e "$tmp_home/Brewfile" ]
+              [ "$(readlink "$tmp_home/.config/Code/User/settings.json")" = "$repo/vscode/settings.json" ]
+              [ ! -e "$tmp_home/.config/Code/User/keybindings.json" ]
+              ;;
+          esac
+
+      - name: Test .zprofile.macos PATH deduplication
+        if: runner.os == 'macOS'
+        run: |
+          zsh -c '
+            set -eu
+            PATH="/usr/bin:/bin"
+            . ./home/.zprofile.macos
+            . ./home/.zprofile.macos
+            count=$(printf "%s\n" "$PATH" | tr ":" "\n" | grep -Fx "$HOME/.local/bin" | wc -l | tr -d " ")
+            echo "PATH=$PATH"
+            echo "count=$count"
+            [ "$count" -eq 1 ]
+          '

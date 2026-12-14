@@ -7,17 +7,21 @@ help:
 	| sed -n 's/^#: \(.*\)###\(.*\):.*/\2###\1/p' \
 	| column -t  -s '###'
 
+.PHONY: setup
+#: ツール導入とシンボリックリンク作成をまとめて行う
+setup: install link
+
 .PHONY: install
-#: シンボリックリンク作る
+#: ツールを導入する
 install:
 	sh scripts/install.sh
 
-.PHONY: dry-install
-#: シンボリックリンク作る(dry-run)
-dry-install:
-	sh scripts/install.sh --dry-run
+.PHONY: link
+#: シンボリックリンクを作る
+link:
+	sh scripts/link.sh
 
-.PHONY: linux-install
-#: Linux のツールを入れて、ログインシェルを zsh にする
-linux-install:
-	sh scripts/linux-install.sh
+.PHONY: dry-link
+#: シンボリックリンクを作る(dry-run)
+dry-link:
+	sh scripts/link.sh --dry-run
