@@ -101,3 +101,42 @@ jobs:
             echo "count=$count"
             [ "$count" -eq 1 ]
           '
+
+      - name: Test make install with temporary HOME
+        timeout-minutes: 10
+        run: |
+          tmp_home=$(mktemp -d)
+          stub_bin=$(mktemp -d)
+          trap 'rm -rf "$tmp_home" "$stub_bin"' EXIT
+          unset GH_TOKEN GITHUB_TOKEN GH_CONFIG_DIR
+
+          # brew / sudo は実行せず、公式インストーラの部分だけを実際に走らせる
+          # zsh は linux-install.sh の command -v 対策、gpg はパイプ先の sudo スタブで壊れないため
+          for cmd in brew sudo zsh; do
+            printf '#!/bin/sh\nexit 0\n' > "$stub_bin/$cmd"
+            chmod +x "$stub_bin/$cmd"
+          done
+          printf '#!/bin/sh\ncat > /dev/null\n' > "$stub_bin/gpg"
+          chmod +x "$stub_bin/gpg"
+
+          # プロファイルが既にある状態を再現する（インストーラは既存ファイルに追記してくる）
+          for f in .zshrc .zprofile .bashrc .profile; do
+            : > "$tmp_home/$f"
+          done
+
+          # 1回目: claude と agy が入る
+          HOME="$tmp_home" PATH="$stub_bin:$PATH" make install
+          [ -x "$tmp_home/.local/bin/claude" ]
+          [ -x "$tmp_home/.local/bin/agy" ]
+
+          # インストーラにシェルプロファイルを更新させない（PATH は dotfiles 側で管理する）
+          for f in .zshrc .zprofile .bashrc .profile; do
+            if [ -s "$tmp_home/$f" ]; then
+              echo "インストーラが $f を更新した:" >&2
+              cat "$tmp_home/$f" >&2
+              exit 1
+            fi
+          done
+
+          # 2回目: 入っているものは飛ばして成功する（冪等性の確認）
+          HOME="$tmp_home" PATH="$stub_bin:$PATH" make install
