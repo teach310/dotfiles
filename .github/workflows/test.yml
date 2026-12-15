@@ -101,3 +101,34 @@ jobs:
             echo "count=$count"
             [ "$count" -eq 1 ]
           '
+
+      - name: Test make install with temporary HOME
+        timeout-minutes: 10
+        run: |
+          tmp_home=$(mktemp -d)
+          stub_bin=$(mktemp -d)
+          trap 'rm -rf "$tmp_home" "$stub_bin"' EXIT
+          unset GH_TOKEN GITHUB_TOKEN GH_CONFIG_DIR
+
+          # brew / sudo は実行せず、公式インストーラの部分だけを実際に走らせる
+          for cmd in brew sudo; do
+            printf '#!/bin/sh\nexit 0\n' > "$stub_bin/$cmd"
+            chmod +x "$stub_bin/$cmd"
+          done
+
+          # 1回目: claude と agy が入る
+          HOME="$tmp_home" PATH="$stub_bin:$PATH" make install
+          [ -x "$tmp_home/.local/bin/claude" ]
+          [ -x "$tmp_home/.local/bin/agy" ]
+
+          # インストーラにシェルプロファイルを作らせない（PATH は dotfiles 側で管理する）
+          for f in .zshrc .zprofile .bashrc .profile; do
+            if [ -e "$tmp_home/$f" ]; then
+              echo "インストーラが $f を作った:" >&2
+              cat "$tmp_home/$f" >&2
+              exit 1
+            fi
+          done
+
+          # 2回目: 入っているものは飛ばして成功する（冪等性の確認）
+          HOME="$tmp_home" PATH="$stub_bin:$PATH" make install
