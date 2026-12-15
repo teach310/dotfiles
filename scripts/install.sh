@@ -51,5 +51,4 @@ install_tool() {
 }
 
 install_tool claude https://claude.ai/install.sh
-# agy のインストーラにシェルプロファイルを編集させない（PATH は dotfiles 側で管理する）
-install_tool agy https://antigravity.google/cli/install.sh --skip-path
+install_tool agy https://antigravity.google/cli/install.sh
