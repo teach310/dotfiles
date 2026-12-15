@@ -111,10 +111,13 @@ jobs:
           unset GH_TOKEN GITHUB_TOKEN GH_CONFIG_DIR
 
           # brew / sudo は実行せず、公式インストーラの部分だけを実際に走らせる
-          for cmd in brew sudo; do
+          # zsh は linux-install.sh の command -v 対策、gpg はパイプ先の sudo スタブで壊れないため
+          for cmd in brew sudo zsh; do
             printf '#!/bin/sh\nexit 0\n' > "$stub_bin/$cmd"
             chmod +x "$stub_bin/$cmd"
           done
+          printf '#!/bin/sh\ncat > /dev/null\n' > "$stub_bin/gpg"
+          chmod +x "$stub_bin/gpg"
 
           # 1回目: claude と agy が入る
           HOME="$tmp_home" PATH="$stub_bin:$PATH" make install
