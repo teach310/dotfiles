@@ -119,15 +119,20 @@ jobs:
           printf '#!/bin/sh\ncat > /dev/null\n' > "$stub_bin/gpg"
           chmod +x "$stub_bin/gpg"
 
+          # プロファイルが既にある状態を再現する（インストーラは既存ファイルに追記してくる）
+          for f in .zshrc .zprofile .bashrc .profile; do
+            : > "$tmp_home/$f"
+          done
+
           # 1回目: claude と agy が入る
           HOME="$tmp_home" PATH="$stub_bin:$PATH" make install
           [ -x "$tmp_home/.local/bin/claude" ]
           [ -x "$tmp_home/.local/bin/agy" ]
 
-          # インストーラにシェルプロファイルを作らせない（PATH は dotfiles 側で管理する）
+          # インストーラにシェルプロファイルを更新させない（PATH は dotfiles 側で管理する）
           for f in .zshrc .zprofile .bashrc .profile; do
-            if [ -e "$tmp_home/$f" ]; then
-              echo "インストーラが $f を作った:" >&2
+            if [ -s "$tmp_home/$f" ]; then
+              echo "インストーラが $f を更新した:" >&2
               cat "$tmp_home/$f" >&2
               exit 1
             fi
